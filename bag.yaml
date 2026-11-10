@@ -1,10 +1,14 @@
 name: clickhouse
 description: ClickHouse query execution, schema inspection, and infrastructure management
 
-instructions: |
-  Use clickhouse MCP tools for database queries and schema inspection.
-  Use clickhousectl_* tools for local server management and cloud operations.
-  Prefer list_databases/list_tables for schema exploration before writing queries.
+context:
+  clickhouse:
+    description: Instructions for the clickhouse bag
+    load: always
+    text: |
+      Use clickhouse MCP tools for database queries and schema inspection.
+      Use clickhousectl_* tools for local server management and cloud operations.
+      Prefer list_databases/list_tables for schema exploration before writing queries.
 
 mcp-servers:
   clickhouse:
