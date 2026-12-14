@@ -28,8 +28,8 @@ dependencies:
 
 bounds:
   query-only:
-    description: "ClickHouse query execution and schema inspection only (no clickhousectl infrastructure tools)"
-    bound:
-      tools:
-        allow: [ clickhouse:read ]
-        deny: [ clickhousectl ]
+    description: "ClickHouse query execution and schema inspection only (no
+      clickhousectl infrastructure tools)"
+    tools:
+      allow: [ clickhouse:read ]
+      deny: [ clickhousectl ]

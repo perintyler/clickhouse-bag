@@ -11,6 +11,7 @@ export const clickhousectlStatus = defineTool({
   description:
     "Check whether clickhousectl is installed, its version, and cloud auth status.",
   schema: {},
+  paths: [],
   handler: async () => {
     const availability = await clickHouseCtlAvailability();
     if (!availability.reachable) {
@@ -51,6 +52,7 @@ export const clickhousectlLocalServerList = defineTool({
   description:
     "List all local ClickHouse server instances (running and stopped) with their ports and status.",
   schema: {},
+  paths: [],
   handler: async () => {
     const output = await runClickHouseCtl(["local", "server", "list"]);
     return { output };
@@ -67,6 +69,7 @@ export const clickhousectlLocalServerStart = defineTool({
     name: z.string().optional().describe("Server instance name (default: auto-generated)"),
     version: z.string().optional().describe("ClickHouse version to use (e.g. 'latest', 'stable', 'lts', or specific version)"),
   },
+  paths: [],
   handler: async ({ name, version }) => {
     const args = ["local", "server", "start"];
     if (name) args.push("--name", name);
@@ -84,6 +87,7 @@ export const clickhousectlLocalServerStop = defineTool({
   schema: {
     name: z.string().describe("Server instance name to stop"),
   },
+  paths: [],
   handler: async ({ name }) => {
     const output = await runClickHouseCtl(["local", "server", "stop", name]);
     return { output };
@@ -99,6 +103,7 @@ export const clickhousectlCloudServiceList = defineTool({
   description:
     "List all ClickHouse Cloud services in your organization with their status, region, and tier.",
   schema: {},
+  paths: [],
   handler: async () => {
     const output = await runClickHouseCtl(["cloud", "service", "list"]);
     return { output };
@@ -114,6 +119,7 @@ export const clickhousectlCloudServiceGet = defineTool({
   schema: {
     service: z.string().describe("Service ID or name"),
   },
+  paths: [],
   handler: async ({ service }) => {
     const output = await runClickHouseCtl(["cloud", "service", "get", service]);
     return { output };
@@ -127,6 +133,7 @@ export const clickhousectlCloudOrgUsage = defineTool({
   description:
     "View resource usage metrics for your ClickHouse Cloud organization.",
   schema: {},
+  paths: [],
   handler: async () => {
     const output = await runClickHouseCtl(["cloud", "org", "usage"]);
     return { output };
